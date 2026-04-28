@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apple-like minimal design system. All colors in HSL. */
+
+.featured-group {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 100%;
+
+  img {
+    margin-top: 10%;
+    height: 50%;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+}
+
+.accent-color {
+  color: #0b3d91;
+}
+
+
+@layer base {
+  :root {
+    --background: 210 20% 99%;
+    --foreground: 222 30% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 9%;
+
+    --primary: 222 30% 9%;
+    --primary-foreground: 210 20% 99%;
+
+    --secondary: 210 17% 95%;
+    --secondary-foreground: 222 30% 9%;
+
+    --muted: 210 17% 95%;
+    --muted-foreground: 215 14% 45%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 217 91% 96%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 25% 91%;
+    --input: 214 25% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.875rem;
+
+    --surface: 210 20% 97%;
+    --surface-strong: 210 17% 93%;
+
+    --gradient-hero: radial-gradient(ellipse at top, hsl(217 91% 96%) 0%, hsl(210 20% 99%) 60%);
+    --gradient-product: linear-gradient(180deg, hsl(210 20% 97%) 0%, hsl(210 17% 93%) 100%);
+
+    --shadow-sm: 0 1px 2px hsl(222 30% 9% / 0.04);
+    --shadow-md: 0 4px 14px -4px hsl(222 30% 9% / 0.08);
+    --shadow-lg: 0 24px 60px -20px hsl(222 30% 9% / 0.18);
+    --shadow-glow: 0 20px 60px -20px hsl(217 91% 60% / 0.35);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 240 6% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: 'Sora', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Sora', system-ui, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-product {
+    background: var(--gradient-product);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-floating {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: all 0.4s var(--transition-smooth);
+  }
+}
